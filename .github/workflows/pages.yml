@@ -1,0 +1,27 @@
+# OPTIONAL: publishes the game as a website (GitHub Pages) so it can be opened or installed from the Quest Browser.
+# Turn it on in Settings > Pages > Source: GitHub Actions, then run this workflow by hand.
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage the site
+        run: |
+          mkdir _site
+          cp -r index.html manifest.json sw.js icons _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
