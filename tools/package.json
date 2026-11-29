@@ -1,0 +1,11 @@
+{
+  "name": "power-rush-tools",
+  "private": true,
+  "type": "module",
+  "description": "Dev tools: gameplay trailer recorder (needs ffmpeg) and a no-browser smoke test",
+  "scripts": {
+    "smoke": "node smoke-test.cjs ../index.html",
+    "trailer": "node record-trailer.mjs ../index.html"
+  },
+  "dependencies": { "playwright": "^1.45.0" }
+}
